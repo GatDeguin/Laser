@@ -1,0 +1,343 @@
+{
+  "name": "Orun • Cantina del Ocaso",
+  "version": "4. El último tren. Character rig, robotic guide and evacuation train.",
+  "source": "../public/art/orun.png, frontal design already in project. Depth newly established here.",
+  "root": "ORUN",
+  "materials": {"ivory":{"base":"#f5d9aa","metallic":0.20,"rough":0.32},"plaster":{"base":"#c47d54","metallic":0.12,"rough":0.66},"clay":{"base":"#a15332","metallic":0.12,"rough":0.66},"floor":{"base":"#74584b","metallic":0.34,"rough":0.35},"bronze":{"base":"#aa5f36","metallic":0.72,"rough":0.38},"iron":{"base":"#473933","metallic":0.72,"rough":0.36},"black":{"base":"#1a1518","metallic":0.34,"rough":0.55},"brass":{"base":"#cf9652","metallic":0.78,"rough":0.32},"leather":{"base":"#592c23","metallic":0.02,"rough":0.66},"teal":{"base":"#12635b","metallic":0.33,"rough":0.25},"bottle":{"base":"#8a4014","metallic":0.35,"rough":0.19},"sand":{"base":"#e5a06a","metallic":0.12,"rough":0.66},"ochre":{"base":"#cb7351","metallic":0.12,"rough":0.66},"distant":{"base":"#b86049","metallic":0.12,"rough":0.66},"haze":{"base":"#e78659","metallic":0.12,"rough":0.66},"amber":{"base":"#ff932e","metallic":0.12,"rough":0.66,"emission":"#ff932e","emission_strength":3},"cream":{"base":"#ffe3ac","metallic":0.12,"rough":0.66,"emission":"#ffe3ac","emission_strength":3},"cyan":{"base":"#38eee6","metallic":0.12,"rough":0.66,"emission":"#38eee6","emission_strength":3},"red":{"base":"#ff4317","metallic":0.12,"rough":0.66,"emission":"#ff4317","emission_strength":3}},
+  "axis": "Z",
+  "units": "metres",
+  "origin_height": 0,
+  "tolerance": 0.015,
+  "conventions": {
+    "root_space": "X right, Y toward skyline, Z up. Blender camera (0,0,1.70) looking +Y. web mapping (x,z-1.70,2.25-y). 76.6 degrees horizontal FOV.",
+    "symmetry": "Architecture centered on X=0, bilateral bars, unique props and people."
+  },
+  "bounds": {
+    "min": [
+      -130,
+      -6,
+      -35
+    ],
+    "max": [
+      130,
+      160,
+      40
+    ]
+  },
+  "stations": {
+    "floor": 0,
+    "eye": 1.7,
+    "facade": 10.2,
+    "spring": 1.55,
+    "ceiling": 6,
+    "bar_top": 1.1
+  },
+  "parts": {
+    "40_nim":{
+      "what":"Nim, floating station guide. Character, original avian machine with articulate fins, gold shell panels and teal optics.",
+      "envelope":{"min":[-0.5,3.84,1.40],"max":[0.5,4.55,2.18]},
+      "attaches_to":[],
+      "material":"brass, iron, bronze, plaster, cyan, cream, black, teal",
+      "items":[{"id":"body","center":[0,4.2,1.76],"width":0.39,"depth":0.345,"height":0.43,"note":"solid shoulders below 1.775, neck radius .055 to head pivot inside recessed socket, ceramic armor, belly with thrust grille, etchings, small glowing accents"},
+       {"id":"head","pivot":[0,4.2,1.87],"center":[0,4.18,1.94],"width":0.46,"depth":0.373,"height":0.32,"note":"looks down -Y with 2 large optical eyes, brass brow, tiny beak, teal lenses"},
+       {"id":"fins","count":2,"pivot":[0.17,4.2,1.70],"thickness":0.05,"depth":0.16,"length":0.29,"note":"mirrored folding side fins below head, within clearance for +-18 degree flap"}]
+    },
+    "10_hall": {
+      "what": "Vaulted cantina shell, decorative facade, heavy weathered sci-fi plumbing, cables, hanging lanterns, back vestibule",
+      "material": "plaster floor bronze brass iron black amber cyan",
+      "envelope": {
+        "min": [
+          -8,
+          -6,
+          -0.45
+        ],
+        "max": [
+          8,
+          10.9,
+          7
+        ]
+      },
+      "attaches_to": [],
+      "items": [
+        {
+          "id": "room",
+          "innerX": [
+            -7.5,
+            7.5
+          ],
+          "innerY": [
+            -5,
+            10.2
+          ],
+          "z": [
+            0,
+            6
+          ],
+          "wall": 0.4,
+          "note": "real floor tiled joints, coffered roof and all four walls. Rear wall center closed metallic airlock radius 1.45 top 3.4, wall details."
+        },
+        {
+          "id": "portal",
+          "y": [
+            10.2,
+            10.6
+          ],
+          "clearRadius": 3.25,
+          "spring": 1.55,
+          "centerX": 0,
+          "outerRadius": 3.86,
+          "note": "Rectangular to spring then half circle opening no glass, massive concentric arch rims, lit reliefs, chunky structural piers, corner buttresses, threshold. Facade decorations y>=9.55."
+        },
+        {
+          "id": "trusses",
+          "y": [
+            -3,
+            1,
+            5,
+            9.35
+          ],
+          "z": [
+            4,
+            6
+          ],
+          "note": "vaulted roof above 4.0, many layered decorative ribs, service conduits, sagging cable runs."
+        },
+        {
+          "id": "pendants",
+          "count": 6,
+          "positions": [
+            [
+              3.74,
+              7.45,
+              3.53
+            ],
+            [
+              -3.74,
+              7.45,
+              3.53
+            ],
+            [
+              3.65,
+              5.45,
+              3.14
+            ],
+            [
+              -3.65,
+              5.45,
+              3.14
+            ],
+            [
+              3.6,
+              -2.4,
+              3.15
+            ],
+            [
+              -3.6,
+              -2.4,
+              3.15
+            ]
+          ],
+          "r": 0.29,
+          "h": 0.75,
+          "note": "luminous filigree hanging brass lanterns. Additional sconces outside reserved bays."
+        }
+      ]
+    },
+    "20_bars": {
+      "what": "Both sci-fi bars in full, neon shelving, bottles, stools, varied seated alien patrons, staff, rear booths",
+      "material": "clay iron bronze leather brass black teal bottle amber cyan cream red",
+      "envelope": {
+        "min": [
+          -7.5,
+          -4.95,
+          0
+        ],
+        "max": [
+          7.5,
+          9.4,
+          3.95
+        ]
+      },
+      "attaches_to": [
+        "10_hall"
+      ],
+      "items": [
+        {
+          "id": "counters",
+          "count": 2,
+          "x": [
+            4.5,
+            5.35
+          ],
+          "y": [
+            0.6,
+            9.3
+          ],
+          "z": [
+            0,
+            1.1
+          ],
+          "note": "mirrored ±X, detailed warm backlit metal. Main camera sees y>=5.8. Plumbing, ornate kiosks, spigots."
+        },
+        {
+          "id": "shelves",
+          "x": [
+            6.55,
+            7.5
+          ],
+          "y": [
+            0.5,
+            9.35
+          ],
+          "z": [
+            0,
+            3.94
+          ],
+          "note": "mirrored ±X. Wall of glowing colored bottles and upper panel with cyan alien glyphs. Add forward-facing signage near y=9.28 at |x| 5.6..7.28 to see in gameplay."
+        },
+        {
+          "id": "stools",
+          "x": 3.91,
+          "y": [
+            1.5,
+            2.85,
+            4.2,
+            5.55,
+            6.9,
+            8.25
+          ],
+          "r": 0.32,
+          "seatZ": 0.74,
+          "note": "both sides. 3 different sitting hooded pilgrims and nonhuman aliens each side on y5.55,6.9,8.25. Heads z1.65-1.95. Hands on bar, legs boots, bodies cloaks, horns and character details. Bartender robot in each bay x=5.97 y=7.96."
+        },
+        {
+          "id": "booths",
+          "x": [
+            2.3,
+            7.35
+          ],
+          "y": [
+            -4.65,
+            -0.3
+          ],
+          "z": [
+            0,
+            2.7
+          ],
+          "note": "both sides of rear, semicircular upholstered banquettes, low tables, lamps, cups."
+        }
+      ]
+    },
+    "30_city": {
+      "what": "Panoramic desert spaceport outside the opening, distant mesas and sky traffic, 3D ringed planet and setting sun",
+      "material": "sand ochre clay bronze iron plaster distant haze amber cyan cream",
+      "envelope": {
+        "min": [
+          -130,
+          10.6,
+          -35
+        ],
+        "max": [
+          130,
+          160,
+          40
+        ]
+      },
+      "attaches_to": [
+        "10_hall"
+      ],
+      "items": [
+        {
+          "id": "terrace",
+          "y": [
+            10.6,
+            13
+          ],
+          "x": [
+            -7.5,
+            7.5
+          ],
+          "z": [
+            -12,
+            0
+          ],
+          "note": "low lip at y12.85 no higher than z0.35, no obstructions in opening. Drop to city below."
+        },
+        {
+          "id": "city",
+          "y": [
+            13,
+            85
+          ],
+          "x": [
+            -65,
+            65
+          ],
+          "z": [
+            -12,
+            9
+          ],
+          "note": "hundreds varied tactile sandstone domed dwellings, vents, dishes, spires and towers. Camera sees narrow x/y ±.317 between z=1.7-.16y and 1.7+.30y, keep center skyline low. Main hero towers at x/y ±.21 rise to z=1.7+.075y. tiny emissive windows. Raised arched viaduct. Clustered dense districts and distant skyline."
+        },
+        {
+          "id": "mesas",
+          "x": [
+            -128,
+            128
+          ],
+          "y": [
+            75,
+            155
+          ],
+          "z": [
+            -28,
+            16
+          ],
+          "note": "irregular eroded stratified rock formations visible low over city, keep x/y=-.17 clear near sun elevation .095."
+        },
+        {
+          "id": "ships",
+          "count": 4,
+          "y": [
+            17,
+            45
+          ],
+          "ratios": [
+            [
+              -0.09,
+              0.048
+            ],
+            [
+              0.16,
+              0.093
+            ],
+            [
+              -0.235,
+              0.117
+            ],
+            [
+              0.247,
+              0.025
+            ]
+          ],
+          "note": "small original space taxis and cargo sail skiffs, x/y and (z-1.7)/y pairs. Give shared prefix 'Skiff' in object names for motion."
+        },
+        {
+          "id": "astral",
+          "note": "Sun, planet rings and sky dome separately rendered by game shader, no geometry needed here."
+        }
+      ]
+    }
+  },
+  "interfaces": {
+    "characters":"20 preserves existing positions. Provide a vertex attribute via one point float named motion taking 0 static or 1/2/3/4/5 per torso/head/left-gesturing-arm/right-gesturing-arm/glowing-eyes for each individual, plus an actor number actor in 1..11. Store rig metadata per object in ob['cast'] as JSON mapping actor index string to {neck:[x,y,z],left:[x,y,z],right:[x,y,z],base:[x,y,z]} in Blender world. No rigging of arms resting on bars. 40 standalone in front aisle, invisible during exploration and normal encounters except as companion. NimBody,NimHead,NimFinL,NimFinR as separate mesh objects, world coordinates. Fins L at negative world X. In game the whole guide moves.",
+    "train":"30 add 1 articulated train with 3 linked cars, unified object Train, spans x=[-2.76,2.76], y=[23.22,23.98], z=[0.325,1.36] at rest. Moves along X by ±8.25m only. Bridge roadbed top z=.325, runners at .325, y=23.6±.22. Verify edge clearances to abutments, work within the central 22.1m. Dedicated front lamps and lit windows, warm body, cyan stripes. Windows with physical bezels. Add rails only if needed. Must be a visible silhouette from the main hall. Move tower (-6.65,24.95,.44) to y=25.95 to clear roadbed.",
+    "finish": "Keep established section envelopes and attachment rules. 20 add 3 seated or standing characters at rear booths, integral to their furniture groups. Change costume, species, head direction and pose distribution across the 6 front seats. Fold and taper cloaks. 30 add air vents, brise-soleil, service hatches, ledges, buttresses and panel detail to hero towers and the 9-arch bridge in the first 32 m. Keep established skiff clearance. Decorative sizes fitted within parent housing.",
+    "checked": "Keep wall trim clear of shelves at |x|=7.50 and slab ending y=10.60. Mirrored signs |x|=5.60..7.28, y=9.28..9.35, z=3.20..3.80, recess shelf in that band, cap kiosk there at z=3.10. Lip z=0..0.35 at y=12.80..12.90 from terrace z<=0. Portal slopes at y=10.60 are ±.3066 horizontal, +.29245 center top, -.105 lower with lip. Skiff centers y=20,27,34,41 in stated order and half-extents <=(.55,.30,.30) with |dx|<=.012y. Reserve corridors in city.",
+    "bars": "10 floor top z0. 20 occupies 3.25<=|x|<=7.5 at y=.5..9.4, z0..3.95. Lanterns over seating, bottom z>=2.67. Keep |x|<2.3 central strip free around player. 10 rear wall trim shallower than .25 at booths, no columns into bar.",
+    "exterior": "City terrace starts flush against outer facade y=10.6, top z=0, 10 threshold meets it. Empty inside central portal.",
+    "player": "Game adds a separate interactive round table centered x0 y2.83 top z.81 radius2.21. Preserve this space."
+  }
+}
+
+

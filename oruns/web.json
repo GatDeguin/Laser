@@ -1,0 +1,44 @@
+{
+  "root": "ORUN",
+  "sections": [
+    {
+      "name": "10_hall",
+      "triangles": 115000
+    },
+    {
+      "name": "20_bars",
+      "triangles": 160000
+    },
+    {
+      "name": "30_city",
+      "triangles": 150000
+    },
+    {
+      "name":"40_nim",
+      "triangles": 30000
+    }
+  ],
+  "file": "../public/art/orun.glb",
+  "camera": [
+    0,
+    0,
+    1.7
+  ],
+  "target": [
+    0,
+    10,
+    1.7
+  ],
+  "emission": [
+    "cyan",
+    "amber",
+    "cream",
+    "red"
+  ],
+  "exclude": [
+    "cameras",
+    "lights",
+    "studio"
+  ],
+  "browser": "Live head-coupled 3D and free look. Sun, sky, atmosphere, lighting, interaction and FX at runtime."
+}

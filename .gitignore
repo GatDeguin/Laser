@@ -1,0 +1,25 @@
+node_modules/
+dist/
+public/vision/
+.cache/
+qa/
+*.log
+*.zip
+.env
+.env.*
+__pycache__/
+*.pyc
+*.blend[0-9]*
+
+# Local Blender configuration, render jobs and art reviews
+/oruns/.render.lock/
+/oruns/blender_path.txt
+/oruns/briefs/
+/oruns/farm/
+/oruns/logs/
+/oruns/previews/
+/oruns/renders/
+/oruns/review/
+/oruns/BUILD-LOG.md
+/oruns/RULES.md
+/oruns/SCORE.md

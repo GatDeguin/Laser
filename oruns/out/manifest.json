@@ -1,0 +1,45 @@
+{
+  "blender": "5.3.0",
+  "sections": {
+    "40_nim": {
+      "objects": 4,
+      "triangles": 19824
+    },
+    "10_hall": {
+      "objects": 8,
+      "triangles": 71672
+    },
+    "20_bars": {
+      "objects": 16,
+      "triangles": 145674
+    },
+    "30_city": {
+      "objects": 6,
+      "triangles": 144654
+    }
+  },
+  "webBytes": 23571960,
+  "draws": 85,
+  "materials": [
+    "black",
+    "cyan",
+    "teal",
+    "brass",
+    "bronze",
+    "iron",
+    "ivory",
+    "cream",
+    "floor",
+    "plaster",
+    "amber",
+    "clay",
+    "bottle",
+    "leather",
+    "red",
+    "sand",
+    "distant",
+    "ochre",
+    "haze"
+  ],
+  "aoRays": 10
+}

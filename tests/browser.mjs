@@ -56,7 +56,7 @@ async function camera(){
    }
    navigator.mediaDevices.getUserMedia=async ()=>{
      const image=new Image()
-     image.src='/fixture.png'
+     image.src='./fixture.png'
      await image.decode()
      const canvas=document.createElement('canvas')
      canvas.width=960;canvas.height=540
@@ -91,7 +91,7 @@ async function camera(){
  }else if(process.env.ARCHIVE_CAMERA){await p.click('#chapters');await p.click('#archive')}
  else await p.click('#start')
  if(!tour)await p.getByText('Jugar con cámara').click()
- await p.waitForFunction(()=>window.testData?.hands===2&&window.testData.face&&window.testData.body,undefined,{timeout:18000})
+ await p.waitForFunction(()=>window.testData?.hands===2&&window.testData.face&&window.testData.body,undefined,{timeout:120000})
  console.log('model inference',await p.evaluate(()=>window.testData))
  await p.waitForFunction(()=>document.querySelector('#handMap')?.ariaLabel==='Izq. · Palma, Der. · Palma')
  assert.ok(await p.evaluate(()=>window.testData.metric&&window.testData.mirrored))

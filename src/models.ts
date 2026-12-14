@@ -46,7 +46,7 @@ function grain(){
   return tex
 }
 const texture=grain()
-export const patina=new T.TextureLoader().load('/art/patina.png')
+export const patina=new T.TextureLoader().load('./art/patina.png')
 patina.wrapS=patina.wrapT=T.RepeatWrapping
 patina.anisotropy=4
 for(const mat of [leather,black,bronze,gold,steel,dark]){

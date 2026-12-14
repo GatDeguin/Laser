@@ -1,5 +1,13 @@
 # ORUN 10.0 · El último tren
 
+**[Jugar en el navegador](https://gatdeguin.github.io/Laser/)**
+
+Abrí el enlace en Chrome o Edge con aceleración gráfica. Elegí **Historia → Jugar con cámara** y permití el acceso a la webcam. Mirá al centro del televisor y mostrá las palmas. También podés elegir **Jugar con mouse**. La primera carga puede tardar mientras el navegador recibe los modelos 3D y de seguimiento. La versión web funciona sin instalar programas.
+
+La cámara se procesa en tu dispositivo. El progreso se guarda en el navegador y es independiente del de la versión local de Windows.
+
+## Versión local y código fuente
+
 **[Descargar ORUN 10 para Windows](https://github.com/GatDeguin/Laser/releases/download/v10.0.0/ORUN-10-Windows.zip)** · [Ver la versión publicada](https://github.com/GatDeguin/Laser/releases/tag/v10.0.0)
 
 Para jugar en Windows, instalá [Node.js](https://nodejs.org/), extraé el ZIP completo y abrí **Jugar.cmd**. Dejá abierta la consola mientras jugás. Usá Chrome o Edge con aceleración gráfica. La cámara es opcional y el vídeo se procesa en tu equipo.

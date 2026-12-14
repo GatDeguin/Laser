@@ -56,7 +56,7 @@ export class Tracking {
       const parallel=navigator.hardwareConcurrency>=4
       let pending=parallel?2:1
       const create=(role:'hands'|'view'|'all')=>{
-        const worker=new Worker('/tracker.js')
+        const worker=new Worker('./tracker.js')
         worker.onerror=()=>{if(token===this.epoch)this.fail('El navegador no pudo cargar el seguimiento 3D.')}
         worker.onmessage=({data})=>{
           if(token!==this.epoch)return
@@ -78,7 +78,7 @@ export class Tracking {
       }
       this.worker=create(parallel?'hands':'all')
       if(parallel)this.viewWorker=create('view')
-      window.setTimeout(()=>{if(!this.ready&&token===this.epoch)this.fail('Los modelos no respondieron a tiempo.')},22000)
+      window.setTimeout(()=>{if(!this.ready&&token===this.epoch)this.fail('Los modelos no respondieron a tiempo. Comprueba la conexión e inténtalo otra vez.')},120000)
     }catch(e){
       if(token!==this.epoch)return
       const name=(e as Error).name

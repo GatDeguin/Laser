@@ -131,7 +131,7 @@ function deck(p:T.Group,time:T.IUniform){
 }
 export function stage(scene:T.Scene){
   const room=group(scene)
-  const env=new T.TextureLoader().load('/art/orun.png')
+  const env=new T.TextureLoader().load('./art/orun.png')
   env.colorSpace=T.SRGBColorSpace
   const world=new Orun(scene)
   const reflection=env.clone()

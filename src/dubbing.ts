@@ -43,7 +43,7 @@ export class Dubbing{
     if(!ctx||!durations[id])return Promise.resolve(undefined)
     const cached=this.cache.get(id)
     if(cached)return cached
-    const job=fetch('/es/'+id+'.ogg',{signal:AbortSignal.timeout(7500)}).then(async r=>{
+    const job=fetch('./es/'+id+'.ogg',{signal:AbortSignal.timeout(12000)}).then(async r=>{
       if(!r.ok)throw Error('Audio '+r.status)
       const buffer=await ctx.decodeAudioData(await r.arrayBuffer())
       const pcm=buffer.getChannelData(0),n=Math.round(buffer.sampleRate/hz)

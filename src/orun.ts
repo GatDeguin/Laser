@@ -403,6 +403,7 @@ void main(){
 export class Orun{
   root:T.Group
   ready:Promise<void>
+  onModelProgress?:(loaded:number,total:number)=>void
   craft:T.Object3D[]=[]
   nim:T.Group
   train?:T.Object3D
@@ -456,7 +457,10 @@ export class Orun{
     this.ready=this.load()
   }
   async load(){
-    const [model,stucco]=await Promise.all([new GLTFLoader().loadAsync('/art/orun.glb'),new T.TextureLoader().loadAsync('/art/arcilla.png')])
+    const [model,stucco]=await Promise.all([
+      new GLTFLoader().loadAsync('./art/orun.glb',e=>this.onModelProgress?.(e.loaded,e.total)),
+      new T.TextureLoader().loadAsync('./art/arcilla.png')
+    ])
     stucco.wrapS=stucco.wrapT=T.MirroredRepeatWrapping
     stucco.anisotropy=4
     const cache=new Map<string,T.ShaderMaterial>()

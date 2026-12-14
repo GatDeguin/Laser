@@ -1,10 +1,12 @@
 // Dedicated local workers return landmarks only. A single worker handles smaller CPUs.
-importScripts('/vision/tasks.js')
+// The worker and all its assets share the same project directory.
+const asset=path=>new URL(path,self.location.href).href
+importScripts(asset('vision/tasks.js'))
 const {FilesetResolver,HandLandmarker,FaceLandmarker,PoseLandmarker}=self.vision
 let hands, face, pose, frame=0
-const options = file => ({baseOptions:{modelAssetPath:'/models/'+file+'.task',delegate:'CPU'},runningMode:'VIDEO'})
+const options = file => ({baseOptions:{modelAssetPath:asset('models/'+file+'.task'),delegate:'CPU'},runningMode:'VIDEO'})
 async function setup(role){
-  const files=await FilesetResolver.forVisionTasks('/vision/wasm')
+  const files=await FilesetResolver.forVisionTasks(asset('vision/wasm'))
   if(role!=='view')hands=await HandLandmarker.createFromOptions(files,{...options('hand'),numHands:2,
     minHandDetectionConfidence:.44,minHandPresenceConfidence:.42,minTrackingConfidence:.44})
   if(role!=='hands')face=await FaceLandmarker.createFromOptions(files,{...options('face'),numFaces:1,minFaceDetectionConfidence:.45})

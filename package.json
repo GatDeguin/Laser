@@ -6,7 +6,7 @@
   "scripts": {
     "prepare:vision": "node tools/vision.mjs",
     "dev": "npm run prepare:vision && vite --host 127.0.0.1",
-    "build": "npm run prepare:vision && tsc --noEmit && vite build",
+    "build": "npm run prepare:vision && tsc --noEmit && vite build --base=./",
     "start": "node jugar.mjs",
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
     "qa": "node tests/browser.mjs"

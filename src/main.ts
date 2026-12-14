@@ -110,6 +110,28 @@ const inspect=()=>{
 }
 $('#listen').onclick=inspect
 $('#eclipse').onclick=()=>{if(renderer){renderer.nightTour=!renderer.nightTour;$('#eclipse').textContent=renderer.nightTour?'Ocaso · T':'Eclipse · T'}}
+async function loadScene(r:Renderer){
+  const label=$('#loading span')
+  const world=r.set.world
+  world.onModelProgress=(bytes,total)=>{
+    const progress=total?Math.min(100,Math.floor(100*bytes/total))+' %':(bytes/1048576).toFixed(1)+' MB'
+    label.textContent=total&&bytes>=total?'Preparando la cantina…':'Cargando Orun · '+progress
+  }
+  try{
+    await Promise.all([world.ready,r.dynamics.ready])
+  }finally{
+    world.onModelProgress=undefined
+    label.textContent='Entrando en Orun'
+  }
+}
+function sceneFailure(e:unknown){
+  console.error(e)
+  tracker.stop()
+  open('webgl','Carga de la escena','No se pudo abrir Orun')
+  paragraph('Comprueba la conexión y la aceleración gráfica WebGL 2 en Chrome o Edge.')
+  button('Volver a cargar',()=>location.reload(),'play',true)
+  button('Volver al menú',leave,'close')
+}
 async function explore(){
   if(playing||touring)return
   $('#loading').hidden=false
@@ -119,7 +141,7 @@ async function explore(){
       const module=await import('./render.ts')
       renderer=new module.Renderer(scene)
     }
-    await Promise.all([renderer.set.world.ready,renderer.dynamics.ready])
+    await loadScene(renderer)
     renderer.weather.thunder=x=>sound.thunder(x)
     renderer.low=prefs.quality==='low'
     renderer.resize()
@@ -130,9 +152,7 @@ async function explore(){
     home.hidden=$('#art').hidden=$('#place').hidden=true
     scene.hidden=$('#tourUI').hidden=false
   }catch(e){
-    console.error(e)
-    open('webgl','Error gráfico','No se pudo abrir Orun')
-    paragraph('Comprueba la aceleración gráfica y vuelve a abrir el juego desde el lanzador.')
+    sceneFailure(e)
   }finally{$('#loading').hidden=true}
 }
 function walk(dt:number){
@@ -797,7 +817,7 @@ async function launch(mode:Mode){
       renderer.low=prefs.quality==='low'
       renderer.resize()
     }
-    await Promise.all([renderer.set.world.ready,renderer.dynamics.ready])
+    await loadScene(renderer)
     renderer.weather.thunder=x=>sound.thunder(x)
     renderer.dynamics.clink=(x,smash)=>{
       sound.glass(x,smash)
@@ -872,11 +892,7 @@ async function launch(mode:Mode){
     }
     last=performance.now()
   }catch(e){
-    console.error(e)
-    tracker.stop()
-    open('webgl','Error gráfico','Se necesita WebGL 2')
-    paragraph('Activa la aceleración gráfica del navegador y abre el juego en Chrome o Edge.')
-    button('Volver',leave)
+    sceneFailure(e)
   }finally{$('#loading').hidden=true}
 }
 

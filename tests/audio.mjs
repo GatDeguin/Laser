@@ -71,7 +71,7 @@ try{
     const errors=[]
     while(entries.length){
       await Promise.all(entries.splice(0,6).map(async ([id,ms])=>{
-        const r=await fetch('/es/'+id+'.ogg')
+        const r=await fetch('./es/'+id+'.ogg')
         const b=await window.audio.decodeAudioData(await r.arrayBuffer())
         const wave=b.getChannelData(0)
         let pow=0
